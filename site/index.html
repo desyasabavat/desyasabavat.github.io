@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desya Sabavat · Test Automation and Test Data Management</title>
+<style>
+  :root { --bg:#0b0d17; --fg:#eef0fa; --muted:#a6abc4; --line:#ffffff1f; --card:#ffffff0a; --a:#7cf5d0; --b:#8b7bff; --c:#ff7eb6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; overflow-x:hidden; }
+  a { color:var(--a); text-underline-offset:3px; }
+  .progress { position:fixed; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--a),var(--b),var(--c)); transform-origin:left; transform:scaleX(0); z-index:20; }
+  nav { position:fixed; top:14px; left:50%; translate:-50% 0; z-index:10; display:flex; gap:clamp(10px,3vw,26px); padding:9px 20px; border:1px solid var(--line); border-radius:999px; background:#0b0d17b8; backdrop-filter:blur(12px); font-size:14px; white-space:nowrap; }
+  nav a { color:var(--fg); text-decoration:none; }
+  nav a:hover, nav a:focus-visible { color:var(--a); }
+  .layer { position:fixed; inset:0; pointer-events:none; z-index:-1; will-change:transform; }
+  .orb { position:absolute; border-radius:50%; filter:blur(70px); opacity:.45; }
+  .grid { inset:-20% 0 -200% 0; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:64px 64px; opacity:.35; }
+  header { min-height:100vh; min-height:100svh; position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 20px; }
+  .hero { will-change:transform,opacity; }
+  .eyebrow { color:var(--a); font-size:13px; letter-spacing:.24em; text-transform:uppercase; }
+  h1 { font-size:clamp(58px,15vw,160px); line-height:.94; letter-spacing:-.045em; margin:18px 0 22px; }
+  h1 span { display:block; }
+  h1 span+span { background:linear-gradient(100deg,var(--a),var(--b),var(--c)); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.08em; }
+  .lead { color:var(--muted); font-size:clamp(17px,2.4vw,21px); max-width:560px; margin:0 auto; }
+  .chip { position:absolute; border:1px solid var(--line); background:var(--card); backdrop-filter:blur(6px); border-radius:14px; padding:9px 16px; font:14px ui-monospace,Menlo,monospace; color:var(--muted); will-change:transform; }
+  .scroll { position:absolute; bottom:26px; font-size:13px; color:var(--muted); text-decoration:none; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 22px; }
+  section { position:relative; padding:100px 0 20px; }
+  .ghost { position:absolute; top:40px; right:0; font-size:clamp(80px,18vw,190px); font-weight:800; line-height:1; color:transparent; -webkit-text-stroke:1px #ffffff17; z-index:-1; pointer-events:none; will-change:transform; }
+  h2 { font-size:clamp(32px,6vw,54px); letter-spacing:-.03em; line-height:1.1; margin:0 0 30px; }
+  .big { font-size:clamp(20px,3vw,28px); line-height:1.5; }
+  ul.skills { display:flex; flex-wrap:wrap; gap:10px; list-style:none; padding:0; }
+  ul.skills li { border:1px solid var(--line); border-radius:999px; padding:6px 16px; font-size:15px; background:var(--card); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)); gap:18px; }
+  .card { border:1px solid var(--line); border-radius:22px; padding:26px; background:radial-gradient(circle at var(--x,50%) var(--y,0%),#8b7bff2e,transparent 60%),var(--card); }
+  .card h3, .item h3 { margin:0 0 6px; font-size:20px; line-height:1.35; }
+  .card p { margin:0; color:var(--muted); }
+  .timeline { border-left:2px solid var(--line); padding-left:28px; }
+  .timeline .item { position:relative; margin-bottom:22px; border:1px solid var(--line); background:var(--card); border-radius:18px; padding:22px; }
+  .timeline .item::before { content:""; position:absolute; left:-36px; top:30px; width:14px; height:14px; border-radius:50%; background:var(--a); box-shadow:0 0 16px var(--a); }
+  .item p { margin:4px 0 0; }
+  .meta { color:var(--muted); font-size:15px; }
+  #contact { text-align:center; padding-bottom:60px; }
+  .btns { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
+  .btns a { border:1px solid var(--line); border-radius:999px; padding:13px 26px; text-decoration:none; color:var(--fg); }
+  .btns a:first-child { background:linear-gradient(100deg,var(--a),var(--b)); color:#0b0d17; font-weight:600; border:0; }
+  footer { text-align:center; padding:30px; color:var(--muted); font-size:14px; }
+  .js .reveal { opacity:0; translate:0 40px; transition:opacity .7s, translate .7s; }
+  .js .reveal.in { opacity:1; translate:0 0; }
+  @media (max-width:700px) { .orb { opacity:.3; } header .chip:nth-of-type(4) { bottom:9% !important; } header .chip:nth-of-type(3) { bottom:19% !important; } .scroll { bottom:14px; } .chip { font-size:12px; padding:6px 11px; } nav a[href="#education"] { display:none; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .js .reveal { opacity:1; translate:none; transition:none; } }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<div class="layer grid" data-scroll="-0.12" aria-hidden="true"></div>
+<div class="layer" data-scroll="-0.04" data-mouse="30" aria-hidden="true">
+  <div class="orb" style="width:420px;height:420px;background:#8b7bff;top:-6%;left:-10%"></div>
+  <div class="orb" style="width:340px;height:340px;background:#ff7eb6;top:48%;right:-14%"></div>
+  <div class="orb" style="width:300px;height:300px;background:#1fbf9a;bottom:-12%;left:22%"></div>
+</div>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+
+<header>
+  <span class="chip" style="top:15%;left:8%" data-scroll="-0.45" data-mouse="50" aria-hidden="true">@Test</span>
+  <span class="chip" style="top:20%;right:7%" data-scroll="-0.8" data-mouse="-35" aria-hidden="true">Given · When · Then</span>
+  <span class="chip" style="bottom:17%;left:7%" data-scroll="-0.65" data-mouse="-55" aria-hidden="true">SELECT * FROM test_data</span>
+  <span class="chip" style="bottom:12%;right:10%" data-scroll="-0.3" data-mouse="40" aria-hidden="true">//JOB01 JOB</span>
+  <div class="hero" data-scroll="0.35">
+    <div class="eyebrow">Salesforce Quality Engineering</div>
+    <h1><span>Desya</span><span>Sabavat</span></h1>
+    <p class="lead">Test Automation Engineer, Salesforce QE at TD Bank · Burlington, Ontario</p>
+  </div>
+  <a class="scroll" href="#about">Scroll ↓</a>
+</header>
+
+<main class="wrap">
+  <section id="about"><div class="ghost" data-local="0.25" aria-hidden="true">01</div>
+    <h2 class="reveal">About</h2>
+    <p class="big reveal">I have worked in banking technology since 2007, across mainframe development, test data management and test automation. Today I focus on Salesforce quality engineering.</p>
+    <div class="reveal"><ul class="skills"><li>Selenium</li><li>Core Java</li><li>Cucumber / BDD</li><li>Salesforce</li><li>Mainframe</li><li>ETL testing</li><li>SQL</li><li>Azure</li></ul></div>
+  </section>
+  <section id="expertise"><div class="ghost" data-local="0.25" aria-hidden="true">02</div>
+    <h2 class="reveal">Expertise</h2><div class="cards"><article class="card reveal">
+        <h3>Test automation</h3>
+        <p>Java, Selenium, BDD and Cucumber for Salesforce and other applications.</p>
+      </article><article class="card reveal">
+        <h3>Test data management</h3>
+        <p>Data analysis, provisioning and conditioning for QA, development and performance testing.</p>
+      </article><article class="card reveal">
+        <h3>Mainframe</h3>
+        <p>JCL, COBOL, DB2, SPUFI, File-AID and TSYS TS2.</p>
+      </article><article class="card reveal">
+        <h3>Data and cloud</h3>
+        <p>ETL testing, Microsoft Azure, Azure Databricks and SQL Server Management Studio.</p>
+      </article></div>
+  </section>
+  <section id="experience"><div class="ghost" data-local="0.25" aria-hidden="true">03</div>
+    <h2 class="reveal">Experience</h2><div class="timeline"><div class="item reveal">
+        <h3>Test Automation Engineer, Salesforce · TD</h3>
+        <p class="meta">April 2024 – Present · Toronto</p>
+        <p>Salesforce quality engineering and automation, with test data management, mainframe and ETL.</p>
+      </div><div class="item reveal">
+        <h3>Test Data Manager, TDM Specialist · CIBC</h3>
+        <p class="meta">July 2021 – August 2024 · Toronto</p>
+      </div><div class="item reveal">
+        <h3>Test Data Manager · TD</h3>
+        <p class="meta">September 2017 – July 2021 · Toronto</p>
+        <p>Provided test data solutions and support for TD's Digital Channels, Dynamic Apply and other lines of business.</p>
+      </div><div class="item reveal">
+        <h3>Senior Test Data Analyst · RBC</h3>
+        <p class="meta">February 2012 – September 2017</p>
+        <p>Analyzed data requirements, provisioned and conditioned test data, and resolved data issues across retail banking and investment applications (RRSP, RESP, RDSP), coordinating with business, development, QA and offshore teams.</p>
+      </div><div class="item reveal">
+        <h3>Information Systems Analyst, Development · Union Bank</h3>
+        <p class="meta">June 2011 – February 2012 · San Diego</p>
+        <p>JCL setup, batch scheduling and monitoring, mainframe and DB2 testing, and file comparison.</p>
+      </div><div class="item reveal">
+        <h3>Information Systems Analyst, Development · RBC</h3>
+        <p class="meta">June 2007 – June 2011 · Toronto</p>
+        <p>Mainframe design and development in JCL, DB2 and SQL, plus test data support for QA, business, development and performance teams.</p>
+      </div></div>
+  </section>
+  <section id="education"><div class="ghost" data-local="0.25" aria-hidden="true">04</div>
+    <h2 class="reveal">Education</h2><div class="cards"><article class="card reveal">
+        <h3>Master of Computer Applications, Computer Science</h3>
+        <p class="meta">2004 – 2007</p>
+        <p>JNTUH College of Engineering Hyderabad</p>
+      </article><article class="card reveal">
+        <h3>Bachelor of Computer Applications</h3>
+        <p class="meta">2001 – 2004</p>
+        <p>O.U.P.G College of Science, Saifabad, Hyderabad</p>
+      </article></div>
+    <p class="reveal">Certification: Professional Scrum Master I<br><span class="meta">Languages: English, Telugu, Hindi</span></p>
+  </section>
+  <section id="contact">
+    <h2 class="reveal">Let's connect</h2>
+    <div class="btns reveal"><a href="mailto:desya.sabavat@gmail.com">Email me</a><a href="https://www.linkedin.com/in/desyasabavat-76b7b378">LinkedIn</a><a href="https://github.com/desyasabavat">GitHub</a></div>
+  </section>
+</main>
+<footer>© 2026 Desya Sabavat</footer>
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.querySelector('.progress');
+  const layers = [...document.querySelectorAll('[data-scroll],[data-mouse]')];
+  const ghosts = [...document.querySelectorAll('[data-local]')];
+  let mx = 0, my = 0, queued = false;
+  function draw() {
+    queued = false;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max ? y / max : 0})`;
+    if (still) return;
+    for (const el of layers) {
+      const s = +el.dataset.scroll || 0, m = +el.dataset.mouse || 0;
+      // the grid wraps every 64px so it never runs out
+      const dy = el.classList.contains('grid') ? (y * s) % 64 : y * s;
+      el.style.transform = `translate3d(${mx * m}px, ${dy + my * m}px, 0)`;
+      if (el.classList.contains('hero')) el.style.opacity = Math.max(0, 1 - y / (innerHeight * .75));
+    }
+    for (const el of ghosts) {
+      const r = el.parentElement.getBoundingClientRect();
+      el.style.transform = `translate3d(0, ${(r.top - innerHeight / 2) * el.dataset.local}px, 0)`;
+    }
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; queue();
+  });
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--x', e.clientX - r.left + 'px');
+    c.style.setProperty('--y', e.clientY - r.top + 'px');
+  }));
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
